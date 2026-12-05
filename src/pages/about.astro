@@ -7,12 +7,71 @@ import imgs from '../home-images.json';
 <Base title="About" hero>
   <PageHead kicker="About" title="HIVE JAPAN とは" image={imgs[1]} />
 
-  <!-- ===== Mission（全文） ===== -->
+  <!-- ===== Mission / Vision / Value ===== -->
+  <section id="mvv" class="mvv">
+    <div class="wrap">
+      <p class="kicker">Mission / Vision / Value</p>
+      <h2 class="sec-title">私たちが目指すもの</h2>
+
+      <!-- ピラミッド図（各段を押すと下の説明へ） -->
+      <div class="pyramid reveal" role="list" aria-label="Mission・Vision・Valueの関係">
+        <a role="listitem" class="tier t1" href="#mission"><span class="tl">MISSION</span><span class="tt">日本の未来を切り拓く</span></a>
+        <a role="listitem" class="tier t2" href="#vision"><span class="tl">VISION</span><span class="tt">志で繋がり、<br />志をアップデートする場をつくる</span></a>
+        <a role="listitem" class="tier t3" href="#value"><span class="tl">VALUE</span><span class="tt en">SO BLUE</span></a>
+      </div>
+
+      <div class="items">
+        <article id="mission" class="item reveal">
+          <div class="ihead">
+            <p class="ilabel">Mission</p>
+            <h3 class="ititle">日本の未来を<br />切り拓く</h3>
+          </div>
+          <div class="ibody">
+            <p>「日本の未来を切り拓く」、これが我々のミッションです。</p>
+            <p>日本の中にぼんやりと感じる閉塞感、これを打ち破るには、領域に縛られず、多様な人達が繋がりお互い切磋琢磨しながら行動していく、そんな場が必要であろうと考え、このHive Japanを立ち上げました。</p>
+          </div>
+        </article>
+
+        <article id="vision" class="item reveal">
+          <div class="ihead">
+            <p class="ilabel">Vision</p>
+            <h3 class="ititle">志で繋がり、<br />志をアップデートする<br />場をつくる</h3>
+          </div>
+          <div class="ibody">
+            <p>「志で繋がり、志をアップデートする」、これが我々のビジョンです。</p>
+            <dl class="points">
+              <div><dt>志で繋がる</dt><dd>志を共有する仲間を築くこと</dd></div>
+              <div><dt>志をアップデートする</dt><dd>それぞれ一人一人が持つ”志”が磨かれること</dd></div>
+            </dl>
+            <p>Hive Japanに集う皆が、「志」という心の底の部分で仲間を築き、磨かれた志で行動することで、日本の未来を切り拓くという我々のミッション達成に繋がると考えております。</p>
+          </div>
+        </article>
+
+        <article id="value" class="item reveal">
+          <div class="ihead">
+            <p class="ilabel">Value</p>
+            <h3 class="ititle en">So Blue</h3>
+          </div>
+          <div class="ibody">
+            <p>「So Blue」、これが我々のバリューです。<br />So Blueの青には、3つの意味が含まれております。</p>
+            <ol class="blues">
+              <li><span class="n">01</span>非常に高温の青い炎を心に燃やすこと</li>
+              <li><span class="n">02</span>一方でそれを冷静に実現するクールさを持ち合わせること</li>
+              <li><span class="n">03</span>そして、いつまでも青年らしくとことんまで青臭くぶつかり合うこと</li>
+            </ol>
+            <p class="closing">上記が我々が目指すHive Japanの文化です。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 立ち上げの想い（旧Mission全文） ===== -->
   <section class="mission">
     <div class="wrap grid">
       <div class="head">
-        <p class="kicker">Mission</p>
-        <h2 class="mtitle">日本の<br />未来を<br />切り拓く</h2>
+        <p class="kicker">Our Story</p>
+        <h2 class="mtitle">立ち上げに<br />込めた想い</h2>
       </div>
       <div class="text">
         <p class="lead">HIVE JAPANは、「日本を良くしたい」と本気で考えている若者が立場を超えて志で繋がり、領域を超えた変革を共に起こせるような場を生み出すために、立ち上がりました。</p>
@@ -43,6 +102,56 @@ import imgs from '../home-images.json';
 </Base>
 
 <style>
+  /* Mission / Vision / Value */
+  .mvv { background:var(--navy-900); color:var(--on-navy); padding:120px 0 130px; }
+  .mvv .sec-title { color:#fff; }
+  :global(html) { scroll-padding-top:88px; }
+
+  /* ピラミッド：1つの三角形を3段に切り分ける（段の上端a・下端bの割合から台形を作る） */
+  .pyramid { container-type:inline-size; position:relative; width:min(100%, 760px); aspect-ratio:1.45; margin:48px auto 96px; }
+  .tier { position:absolute; left:0; right:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; text-align:center; color:#fff; text-decoration:none; }
+  .tier::before { content:""; position:absolute; inset:0; z-index:0; clip-path:polygon(calc(50% - 50% * var(--a)) 0, calc(50% + 50% * var(--a)) 0, calc(50% + 50% * var(--b)) 100%, calc(50% - 50% * var(--b)) 100%); transition:filter .3s; }
+  .tier:hover::before { filter:brightness(1.15); }
+  .tier > span { position:relative; z-index:1; }
+  .t1 { --a:0; --b:.3; top:0; height:30%; padding-bottom:3.2cqi; }
+  .t1::before { background:var(--navy-500); }
+  .t2 { --a:.35; --b:.66; top:35%; height:31%; padding-bottom:3.6cqi; }
+  .t2::before { background:var(--navy-700); }
+  .t3 { --a:.71; --b:1; top:71%; height:29%; padding-bottom:5cqi; }
+  .t3::before { background:var(--navy-800); }
+  .tl { font-family:var(--font-en); font-size:max(.68rem, 2.1cqi); letter-spacing:var(--ls-label); color:var(--honey); margin-bottom:.5em; }
+  .tt { font-weight:700; font-size:4.4cqi; line-height:1.45; letter-spacing:.06em; white-space:nowrap; text-shadow:0 2px 12px rgba(5,13,32,.45); }
+  .t1 .tt { font-size:5cqi; }
+  .tt.en { font-family:var(--font-en); font-size:6.4cqi; letter-spacing:.08em; }
+
+  /* 各項目の説明 */
+  .items { border-top:1px solid rgba(255,255,255,.14); }
+  .item { display:grid; grid-template-columns:5fr 7fr; gap:72px; padding:64px 0; border-bottom:1px solid rgba(255,255,255,.14); }
+  .ilabel { margin:0 0 14px; font-family:var(--font-en); font-size:var(--fs-label); letter-spacing:var(--ls-label); text-transform:uppercase; color:var(--honey); }
+  .ititle { margin:0; font-family:var(--font-mincho); font-weight:500; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.5; letter-spacing:var(--ls-head); color:#fff; }
+  .ititle.en { font-family:var(--font-en); font-weight:700; font-size:clamp(2rem,4.4vw,3rem); letter-spacing:.06em; text-transform:uppercase; }
+  .ibody p { margin:0 0 1.3em; font-size:1.02rem; line-height:2; }
+  .ibody p:last-child { margin-bottom:0; }
+  .ibody p:first-child { font-weight:700; color:#fff; }
+  .points { margin:0 0 1.5em; display:grid; gap:12px; }
+  .points div { border-left:2px solid var(--honey); padding:4px 0 4px 18px; }
+  .points dt { font-weight:700; color:#fff; }
+  .points dd { margin:2px 0 0; color:var(--on-navy-muted); }
+  .blues { list-style:none; margin:0 0 1.5em; padding:0; display:grid; gap:10px; }
+  .blues li { display:flex; gap:18px; align-items:baseline; padding:18px 22px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); line-height:1.8; }
+  .blues .n { flex:none; font-family:var(--font-en); font-weight:700; font-size:.8rem; letter-spacing:.1em; color:var(--honey); }
+  .mvv .closing { color:#fff; }
+
+  @media (max-width:860px) {
+    .mvv { padding:88px 0 80px; }
+    .pyramid { margin:32px auto 64px; }
+    .tt { font-size:5.2cqi; }
+    .t1 .tt { font-size:6cqi; }
+    .tt.en { font-size:7.6cqi; }
+    .item { grid-template-columns:1fr; gap:20px; padding:48px 0; }
+    .ititle br { display:none; }
+  }
+
   .mission { padding:120px 0 100px; }
   .grid { display:grid; grid-template-columns:5fr 7fr; gap:72px; align-items:start; }
   .mission .head { position:sticky; top:120px; }
